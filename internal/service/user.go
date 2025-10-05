@@ -27,7 +27,7 @@ func (s *UserService) Register(ctx context.Context, req *userV1.RegisterRequest)
 	if err != nil {
 		return nil, err
 	}
-
+	println(111)
 	return &userV1.RegisterResponse{
 		User:        user.ToProto(),
 		AccessToken: token,
