@@ -1,0 +1,145 @@
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "api/user/v1;userV1";
+
+import "google/protobuf/timestamp.proto";
+import "google/api/annotations.proto";
+import "openapi/v3/annotations.proto";
+
+service UserService {
+  // 用户注册
+  rpc Register(RegisterRequest) returns (RegisterResponse) {
+    option (google.api.http) = {
+      post: "/v1/users/register"
+      body: "*"
+    };
+    option (openapi.v3.operation) = {
+      summary: "用户注册"
+      description: "创建新用户账号"
+      tags: "用户"
+    };
+  }
+
+  // 用户登录
+  rpc Login(LoginRequest) returns (LoginResponse) {
+    option (google.api.http) = {
+      post: "/v1/users/login"
+      body: "*"
+    };
+    option (openapi.v3.operation) = {
+      summary: "用户登录"
+      description: "用户登录获取访问令牌"
+      tags: "用户"
+    };
+  }
+
+  // 查询用户信息
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {
+      get: "/v1/users/{user_id}"
+    };
+    option (openapi.v3.operation) = {
+      summary: "查询用户信息"
+      description: "根据用户ID查询用户基本信息"
+      tags: "用户"
+    };
+  }
+
+  // 获取当前用户信息
+  rpc GetCurrentUser(GetCurrentUserRequest) returns (GetCurrentUserResponse) {
+    option (google.api.http) = {
+      get: "/v1/users/me"
+    };
+    option (openapi.v3.operation) = {
+      summary: "获取当前用户信息"
+      description: "获取当前登录用户的信息"
+      tags: "用户"
+    };
+  }
+
+  // 更新用户信息
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {
+      patch: "/v1/users/me"
+      body: "*"
+    };
+    option (openapi.v3.operation) = {
+      summary: "更新用户信息"
+      description: "更新当前用户的基本信息"
+      tags: "用户"
+    };
+  }
+}
+
+// 用户信息
+message User {
+  string id = 1;                      // 用户ID
+  string username = 2;                // 用户名
+  string email = 3;                   // 邮箱
+  string phone = 4;                   // 手机号
+  string avatar = 5;                  // 头像URL
+  google.protobuf.Timestamp created_at = 6; // 创建时间
+  google.protobuf.Timestamp updated_at = 7; // 更新时间
+}
+
+// 注册请求
+message RegisterRequest {
+  string username = 1;        // 用户名
+  string email = 2;           // 邮箱
+  string password = 3;         // 密码
+  string phone = 4;           // 手机号（可选）
+}
+
+// 注册响应
+message RegisterResponse {
+  User user = 1;              // 用户信息
+  string access_token = 2;     // 访问令牌
+}
+
+// 登录请求
+message LoginRequest {
+  string login = 1;           // 用户名/邮箱/手机号
+  string password = 2;         // 密码
+}
+
+// 登录响应
+message LoginResponse {
+  User user = 1;              // 用户信息
+  string access_token = 2;     // 访问令牌
+  string refresh_token = 3;    // 刷新令牌
+}
+
+// 查询用户请求
+message GetUserRequest {
+  string user_id = 1;         // 用户ID
+}
+
+// 查询用户响应
+message GetUserResponse {
+  User user = 1;              // 用户信息
+}
+
+// 获取当前用户请求
+message GetCurrentUserRequest {
+  // 空消息，通过认证头传递token
+}
+
+// 获取当前用户响应
+message GetCurrentUserResponse {
+  User user = 1;              // 当前用户信息
+}
+
+// 更新用户请求
+message UpdateUserRequest {
+  string username = 1;        // 用户名（可选）
+  string email = 2;           // 邮箱（可选）
+  string phone = 3;           // 手机号（可选）
+  string avatar = 4;          // 头像URL（可选）
+}
+
+// 更新用户响应
+message UpdateUserResponse {
+  User user = 1;              // 更新后的用户信息
+}

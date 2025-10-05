@@ -1,0 +1,198 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: UserService API
+    version: 0.0.1
+paths:
+    /v1/users/login:
+        post:
+            tags:
+                - UserService
+                - 用户
+            summary: 用户登录
+            description: 用户登录获取访问令牌
+            operationId: UserService_Login
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/user.v1.LoginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/user.v1.LoginResponse'
+    /v1/users/me:
+        get:
+            tags:
+                - UserService
+                - 用户
+            summary: 获取当前用户信息
+            description: 获取当前登录用户的信息
+            operationId: UserService_GetCurrentUser
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/user.v1.GetCurrentUserResponse'
+        patch:
+            tags:
+                - UserService
+                - 用户
+            summary: 更新用户信息
+            description: 更新当前用户的基本信息
+            operationId: UserService_UpdateUser
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/user.v1.UpdateUserRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/user.v1.UpdateUserResponse'
+    /v1/users/register:
+        post:
+            tags:
+                - UserService
+                - 用户
+            summary: 用户注册
+            description: 创建新用户账号
+            operationId: UserService_Register
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/user.v1.RegisterRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/user.v1.RegisterResponse'
+    /v1/users/{userId}:
+        get:
+            tags:
+                - UserService
+                - 用户
+            summary: 查询用户信息
+            description: 根据用户ID查询用户基本信息
+            operationId: UserService_GetUser
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/user.v1.GetUserResponse'
+components:
+    schemas:
+        user.v1.GetCurrentUserResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/user.v1.User'
+            description: 获取当前用户响应
+        user.v1.GetUserResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/user.v1.User'
+            description: 查询用户响应
+        user.v1.LoginRequest:
+            type: object
+            properties:
+                login:
+                    type: string
+                password:
+                    type: string
+            description: 登录请求
+        user.v1.LoginResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/user.v1.User'
+                accessToken:
+                    type: string
+                refreshToken:
+                    type: string
+            description: 登录响应
+        user.v1.RegisterRequest:
+            type: object
+            properties:
+                username:
+                    type: string
+                email:
+                    type: string
+                password:
+                    type: string
+                phone:
+                    type: string
+            description: 注册请求
+        user.v1.RegisterResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/user.v1.User'
+                accessToken:
+                    type: string
+            description: 注册响应
+        user.v1.UpdateUserRequest:
+            type: object
+            properties:
+                username:
+                    type: string
+                email:
+                    type: string
+                phone:
+                    type: string
+                avatar:
+                    type: string
+            description: 更新用户请求
+        user.v1.UpdateUserResponse:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/user.v1.User'
+            description: 更新用户响应
+        user.v1.User:
+            type: object
+            properties:
+                id:
+                    type: string
+                username:
+                    type: string
+                email:
+                    type: string
+                phone:
+                    type: string
+                avatar:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+            description: 用户信息
+tags:
+    - name: UserService
